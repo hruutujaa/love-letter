@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>💗H Love Letter</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    padding: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #ffc0cb; /* Baby Pink */
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+  }
+
+  /* Stickers */
+  .sticker {
+    position: absolute;
+    font-size: 60px;
+    z-index: 1;
+    animation: float 3s ease-in-out infinite;
+  }
+  .rabbit { top: 10%; left: 8%; }
+  .bouquet { bottom: 10%; right: 8%; animation-delay: 1s; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+  }
+
+  /* Intro text */
+  #intro {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    font-size: 32px;
+    font-weight: bold;
+    color: #b30000;
+    font-family: 'Dancing Script', cursive;
+    animation: fadeOut 0.5s forwards 2.5s;
+    z-index: 100;
+  }
+  @keyframes fadeOut { to { opacity: 0; visibility: hidden; } }
+
+  /* Centering Container */
+  .container {
+    position: relative;
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  /* Envelope - Fixed Centering */
+  .envelope {
+    width: 180px;
+    height: 120px;
+    background: #6a0dad; /* Deep Purple */
+    border-radius: 10px;
+    position: absolute;
+    top: -200px;
+    left: 50%;
+    transform: translate(-50%, 0) scale(0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+    z-index: 50;
+  }
+
+  .envelope.fly {
+    animation: flyIn 1.5s forwards 2.5s;
+  }
+  @keyframes flyIn {
+    0% { top: -200px; transform: translate(-50%, 0) scale(0.3); opacity: 0; }
+    100% { top: 40%; transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  }
+
+  .envelope.fall {
+    animation: fallAway 1s forwards;
+  }
+  @keyframes fallAway {
+    to { top: 120vh; transform: translate(-50%, 0) rotate(20deg); opacity: 0; }
+  }
+
+  .envelope-stamp {
+    position: absolute;
+    top: 8px;
+    right: 12px;
+    font-family: 'Pacifico', cursive;
+    color: white;
+    font-size: 22px;
+  }
+
+  /* Ribbon */
+  .ribbon {
+    width: 60px;
+    height: 25px;
+    background: #ff69b4;
+    border-radius: 5px;
+    cursor: pointer;
+    display: none;
+    animation: pulse 1s infinite;
+    position: relative;
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+  }
+  .ribbon::after {
+    content: 'Click me 💖';
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 12px;
+    color: white;
+    white-space: nowrap;
+    font-weight: bold;
+  }
+
+  /* Letter */
+  .letter {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    transform: translate(-50%, -50%) scaleY(0.8);
+    width: 280px;
+    height: 70px; /* Folded */
+    background: #fff0d4;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    opacity: 0;
+    z-index: 40;
+    transition: all 0.8s ease;
+    overflow: hidden;
+    cursor: pointer;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100"><text y="50" font-size="20" opacity="0.1">💋</text></svg>');
+  }
+
+  .letter.folded-out {
+    opacity: 1;
+    top: 45%;
+  }
+
+  .letter.unfolded {
+    height: 420px;
+    top: 50%;
+    transform: translate(-50%, -50%) scaleY(1);
+    overflow-y: auto;
+    z-index: 60;
+  }
+
+  .hint-text {
+    text-align: center;
+    color: #b30000;
+    font-weight: bold;
+    font-family: 'Dancing Script', cursive;
+    font-size: 20px;
+    margin-top: 10px;
+  }
+
+  .content {
+    display: none;
+    color: #b30000;
+    font-size: 15px;
+    line-height: 1.6;
+    text-align: left;
+  }
+
+  .unfolded .content { display: block; }
+  .unfolded .hint-text { display: none; }
+</style>
+</head>
+<body>
+
+<div class="sticker rabbit">🐰</div>
+<div class="sticker bouquet">💐</div>
+
+<div id="intro">Hii, babeee 😚</div>
+
+<div class="container">
+  <div class="envelope" id="envelope">
+    <div class="envelope-stamp">💗H</div>
+    <div class="ribbon" id="ribbon"></div>
+  </div>
+
+  <div class="letter" id="letter">
+    <div class="hint-text">Double click me ✨</div>
+    <div class="content">
+      My babee,<br><br>
+      I do not even know where to begin, because every word feels too small for what I feel for you. Having you in my life has been the softest, safest, most beautiful thing that has ever happened to me. Out of everyone in this world, somehow I got you… and that alone feels like a blessing I never want to lose.<br><br>
+      I LOVEEE you soooo soooo much. More than I can explain, more than I can type, more than I can ever fully show. You are not just my boyfriend. You are my comfort. My calm. My happiness on the worst days. My favorite notification. My sweetest goodnight. My safest place, even from miles away.<br><br>
+      Sometimes I just sit quietly and think about you… about your voice, your words, the way you care for me. And I feel this overwhelming warmth in my chest. Like my heart chose you before I even realized it was choosing anyone. I miss you in ways I cannot describe. I miss you in the small pauses of my day. I miss you when something good happens and you are the first person I want to tell. I miss you even when we just finished talking.<br><br>
+      You make distance feel smaller. You make hard days feel softer. You make me feel loved in ways I did not even know I needed. And I promise you, I do not take that lightly. I hold you gently in my heart. I pray for you. I think about our future more than I admit. I hope, with everything in me, that you are my forever. Not just in this life, but in every life we ever get.<br><br>
+      If love is choosing someone again and again, then I choose you. I choose you on the easy days. I choose you on the hard days. I choose you when we are laughing. I choose you when we are quiet. I choose you now. And I hope I get to choose you for the rest of my life.<br><br>
+      I made this little letter because I cannot hand you one right now. But if I could, I would fold it carefully, tie it with a ribbon, and whisper how much you mean to me before giving it to you. Until that day, this is my heart… sent through a screen, but meant for you only.<br><br>
+      Yours always and forever,<br>
+      Hrutuja 🤍
+      <div style="text-align: center; margin-top: 20px; font-size: 25px;">💋💋💋</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const envelope = document.getElementById('envelope');
+  const ribbon = document.getElementById('ribbon');
+  const letter = document.getElementById('letter');
+
+  // Fly in envelope
+  setTimeout(() => {
+    envelope.classList.add('fly');
+    setTimeout(() => { ribbon.style.display = 'block'; }, 1600);
+  }, 500);
+
+  // Click ribbon -> Envelope falls, letter appears
+  ribbon.addEventListener('click', () => {
+    envelope.classList.add('fall');
+    setTimeout(() => {
+      letter.classList.add('folded-out');
+    }, 600);
+  });
+
+  // Double click letter -> Unfold
+  letter.addEventListener('dblclick', () => {
+    letter.classList.add('unfolded');
+  });
+</script>
+
+</body>
+</html>
